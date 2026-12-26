@@ -1,0 +1,27 @@
+# Required by an organization ruleset. It runs inside the pull request's repository, but this file is read from here,
+# so a branch over there can't change it. The validator and acceptance scripts come from that repository's main branch.
+name: validate
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+env:
+  HEAD: ${{ github.event.pull_request.head.sha }}
+  BRANCH: ${{ github.head_ref }}
+jobs:
+  code: # scripted, same answer every time; this is the one that decides
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        # The base branch as it is now, so the validator and acceptance scripts are main's own. Not pull_request.base.sha:
+        # GitHub freezes that when the pull request opens. Depth 0 brings the pull request's branch too.
+        with: { ref: "${{ github.base_ref }}", fetch-depth: 0, persist-credentials: false }
+      - run: docker pull -q python:3.12-slim # an outage here leaves no verdict, so it goes to a person, not the agent
+      - run: validation/run.sh code
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with: { name: verdict-code, path: verdict.json }

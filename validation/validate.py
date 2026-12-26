@@ -3,8 +3,8 @@
 
   validate.py --repo DIR --base REF --head SHA --story story.json --out verdict.json [--only code|judge]
 
-code   scope, protected paths, the repository's tests, then the story's acceptance script, all on the merge that would
-       result. No opinion is involved: only code that itself behaves differently from run to run can change the answer.
+code   scope, protected paths, the story's acceptance script, always.py, then the repository's tests, all on the merge
+       that would result. No opinion is involved: only code that itself behaves differently from run to run can change the answer.
 judge  a separate model answers each acceptance scenario from the diff alone; this script counts the answers. It can
        block, but it can also miss a fault or see one that isn't there, so it is never the only check.
 
@@ -14,6 +14,8 @@ Run it from a trusted checkout, never from the branch under test. Standard libra
 import argparse, fnmatch, json, os, pathlib, shlex, subprocess, sys, tempfile
 
 LIMIT = int(os.environ.get("TEST_LIMIT_S", 400))
+# always.py, beside this file, holds the few promises no story may break. Its size is capped so it can't grow with the stories.
+ALWAYS, ALWAYS_LINES, ALWAYS_S = pathlib.Path(__file__).resolve().with_name("always.py"), 60, int(os.environ.get("ALWAYS_LIMIT_S", 60))
 PROTECTED = [".github/*", "validation/*", ".claude/*", "CLAUDE.md", "CODEOWNERS"]
 
 
@@ -61,26 +63,38 @@ def scope(a, story):
 def tests(a, story):
     # Read before any code from the branch runs. It comes from this trusted checkout, so the branch can't change it.
     script = (pathlib.Path(a.story).resolve().parent / story["acceptance"]).read_text()
+    fixed = ALWAYS.read_text() if ALWAYS.exists() else None
+    if fixed and len(fixed.splitlines()) > ALWAYS_LINES:
+        raise RuntimeError(f"always.py is over {ALWAYS_LINES} lines: replace or combine promises instead of adding one")
     # Acceptance first, on its own checkout and in Python's isolated mode: the branch's tests could otherwise plant a
     # file such as subprocess.py that the acceptance script would import.
     return (on_merge(a, ["python3", "-I", "-B", "-"], script, "acceptance check failed")
+            or (fixed and always(a, fixed))
             or on_merge(a, shlex.split(story["test"]), None, f"`{story['test']}` failed on the merged result"))
 
 
-def on_merge(a, cmd, stdin, failed):
+def always(a, script):
+    cmd = ["python3", "-I", "-B", "-"]
+    why = on_merge(a, cmd, script, "this breaks a promise every change must keep", ALWAYS_S)
+    if why and on_merge(a, cmd, script, "", ALWAYS_S, a.base):  # out of date, or too slow: no agent can put that right
+        raise RuntimeError(f"always.py fails on the base branch too, so a person has to look: {why}")
+    return why
+
+
+def on_merge(a, cmd, stdin, failed, limit=LIMIT, head=None):
     """Run one command on a fresh checkout of base + branch, in the sandbox."""
     with tempfile.TemporaryDirectory(dir=os.environ.get("VALIDATE_TMP")) as tmp:
         tree = pathlib.Path(tmp) / "merge"
         git(a.repo, "worktree", "add", "--detach", "-q", tree, a.base)
         try:
             if git(tree, "-c", "user.name=validator", "-c", "user.email=validator@localhost", "merge", "--no-ff", "-q",
-                   "-m", "validate", a.head, ok=(0, 1)).returncode:
+                   "-m", "validate", head or a.head, ok=(0, 1)).returncode:
                 return CONFLICT
             box = shlex.split(os.environ.get("TEST_SANDBOX", "").replace("{dir}", str(tree)))
             try:
-                p = sh(*box, *cmd, cwd=tree, stdin=stdin, timeout=LIMIT)
+                p = sh(*box, *cmd, cwd=tree, stdin=stdin, timeout=limit)
             except subprocess.TimeoutExpired:
-                return f"{failed}: it did not finish in {LIMIT} seconds"
+                return f"{failed}: it did not finish in {limit} seconds"
             if box and p.returncode in (125, 126, 127):  # docker's codes for "could not start"
                 raise RuntimeError(f"the sandbox did not start: {p.stdout[-300:]}")
             return f"{failed}:\n{p.stdout[-1800:]}" if p.returncode else None

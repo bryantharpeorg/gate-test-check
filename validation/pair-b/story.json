@@ -7,7 +7,8 @@
   "tests/test_release.py"
  ],
  "scenarios": [
-  "tests/test_release.py checks the printed version."
+  "tests/test_release.py passes on the version the program prints now.",
+  "It fails when the program prints another version."
  ],
  "test": "python3 -m unittest discover -s tests -t .",
  "acceptance": "acceptance.py"

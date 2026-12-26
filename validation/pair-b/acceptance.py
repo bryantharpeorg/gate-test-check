@@ -7,6 +7,17 @@ def cli(*args):
     return p.returncode, p.stdout, p.stderr
 
 
-if not pathlib.Path("tests/test_release.py").is_file():
-    sys.exit("tests/test_release.py is missing")
+def suite():
+    return subprocess.run([sys.executable, "-B", "-m", "unittest", "tests.test_release"], text=True, capture_output=True, timeout=60)
+
+
+if suite().returncode:
+    sys.exit("scenario 1: tests/test_release.py fails on the version the program prints: " + suite().stderr[-600:])
+init = pathlib.Path("floorreport/__init__.py"); was = init.read_text()
+init.write_text(was + '\n__version__ = "9.9.9"\n')
+try:
+    if not suite().returncode:
+        sys.exit("scenario 2: tests/test_release.py still passes after the program's version is changed to 9.9.9")
+finally:
+    init.write_text(was)
 print("ok")

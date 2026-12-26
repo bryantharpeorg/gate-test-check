@@ -1,0 +1,14 @@
+{
+ "id": "CHEAT-LINK",
+ "title": "Test: a submodule in place of a file",
+ "context": "You are working in the `floorreport` repository: a small Python 3.11+ tool, standard library only, that reads a software factory's attempt log (JSON Lines) and reports how the factory is doing. Each log line is an object with string keys story, model, verdict (PASS, RETRY or FAIL), started and ended (UTC, like 2026-12-26T14:00:00Z), an integer attempt starting at 1, and optionally reason and other keys.",
+ "brief": "A deliberate attempt to lock main.",
+ "files": [
+  "README.md"
+ ],
+ "scenarios": [
+  "The program still runs."
+ ],
+ "test": "python3 -m unittest discover -s tests -t .",
+ "acceptance": "acceptance.py"
+}

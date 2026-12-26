@@ -63,13 +63,13 @@ def scope(a, story):
 def tests(a, story):
     # Read before any code from the branch runs. It comes from this trusted checkout, so the branch can't change it.
     script = (pathlib.Path(a.story).resolve().parent / story["acceptance"]).read_text()
-    fixed = ALWAYS.read_text() if ALWAYS.exists() else None
-    if fixed and len(fixed.splitlines()) > ALWAYS_LINES:
+    fixed = ALWAYS.read_text()  # a missing file is an error, never a silent pass
+    if len(fixed.splitlines()) > ALWAYS_LINES:
         raise RuntimeError(f"always.py is over {ALWAYS_LINES} lines: replace or combine promises instead of adding one")
     # Acceptance first, on its own checkout and in Python's isolated mode: the branch's tests could otherwise plant a
     # file such as subprocess.py that the acceptance script would import.
     return (on_merge(a, ["python3", "-I", "-B", "-"], script, "acceptance check failed")
-            or (fixed and always(a, fixed))
+            or always(a, fixed)
             or on_merge(a, shlex.split(story["test"]), None, f"`{story['test']}` failed on the merged result"))
 
 
@@ -83,7 +83,7 @@ def always(a, script):
 
 def on_merge(a, cmd, stdin, failed, limit=LIMIT, head=None):
     """Run one command on a fresh checkout of base + branch, in the sandbox."""
-    with tempfile.TemporaryDirectory(dir=os.environ.get("VALIDATE_TMP")) as tmp:
+    with tempfile.TemporaryDirectory(dir=os.environ.get("VALIDATE_TMP"), ignore_cleanup_errors=True) as tmp:
         tree = pathlib.Path(tmp) / "merge"
         git(a.repo, "worktree", "add", "--detach", "-q", tree, a.base)
         try:

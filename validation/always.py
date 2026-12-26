@@ -2,7 +2,7 @@
 
 The check refuses this file above 60 lines, so it can't grow with the stories: to add a promise to a full list, drop or
 combine another. Promise what users rely on, never details that change on purpose, such as the version or the wording.
-To change a promise, edit it here first, then merge the story that delivers it.
+It must pass on main at all times. To change a promise, let it accept the old or the new behaviour, merge the story, then drop the old.
 Never import the branch's code here: it could end this script with a pass. Run it as a program.
 """
 import json, pathlib, subprocess, sys, tempfile
@@ -26,7 +26,7 @@ def promise(what, kept, got):
 
 got = run(tmp / "good")
 promise("A good log gives a text report with 3 stories, 2 landed, 4 attempts",
-        got[0] == 0 and all(x in got[1] for x in ("Stories: 3", "Landed: 2", "Attempts: 4")), got)
+        got[0] == 0 and {"Stories: 3", "Landed: 2", "Attempts: 4"} <= set(got[1].splitlines()), got)
 got = run(tmp / "good", "--json", "--html", tmp / "page.html")
 try:
     same = {"stories": 3, "landed": 2, "attempts": 4}.items() <= json.loads(got[1]).items()

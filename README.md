@@ -15,7 +15,7 @@ Whoever can push to `main` here decides what passes there. Agents, and the accou
       for d in validation/*/; do s=$(basename "$d")
         [ "$(gh pr list -R bryantharpeorg/gate-test-app --state merged --head "floor/$s" --json number --jq length)" = 0 ] || git rm -rq "$d"; done
 
-- **After changing or deleting a story, or the validator, repeat the check on every open pull request it affects.** Nothing here
+- **After changing or deleting a story, `always.py` or the validator, repeat the check on every open pull request it affects.** Nothing here
   starts a check there, so an old pass would stay: `gh api -X POST repos/bryantharpeorg/gate-test-app/actions/runs/<run>/rerun`.
 - A story with `"protected_ok": true` may change files such as `.github/*`, but only the ones it lists. Whoever pushes that branch
   writes their content, so read the change before merging it.
@@ -29,5 +29,5 @@ code, and its folder here is deleted. `always.py` is the one file that stays:
 - The check refuses it above 60 lines and stops it after 60 seconds. When it is full, combine or drop a promise to add one.
 - It holds what users rely on, not what a story added, and no detail that changes on purpose, such as a version number.
 - It exists because a story may change test files, and so could switch the product's tests off. No branch can change this file.
-- To change a promise, edit it here first, then merge the story that delivers it. Until that merges, other pull requests stop and ask for
-  a person, because the promise doesn't hold on `main` yet.
+- It must pass on the product's `main` at all times. If it doesn't, every pull request stops and asks for a person. So change a promise in
+  three steps: let it accept the old or the new behaviour, merge the story, then drop the old. The story's own script asks for the new.

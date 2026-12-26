@@ -4,7 +4,7 @@
   validate.py --repo DIR --base REF --head SHA --story story.json --out verdict.json [--only code|judge]
 
 code   scope, protected paths, the repository's tests, then the story's acceptance script, all on the merge that would
-       result. The same commit always gets the same answer. This is what decides.
+       result. No opinion is involved: only code that itself behaves differently from run to run can change the answer.
 judge  a separate model answers each acceptance scenario from the diff alone; this script counts the answers. It can
        block, but it can also miss a fault or see one that isn't there, so it is never the only check.
 
@@ -39,14 +39,19 @@ def out_of_scope(repo, base, head, story):
     if merged.returncode:
         return CONFLICT
     tree = merged.stdout.split()[0]
-    changed = git(repo, "diff", "--no-renames", "--name-only", "-z", f"{base}^{{tree}}", tree).stdout.split("\0")[:-1]
+    raw = git(repo, "diff", "--raw", "--no-renames", "--ignore-submodules=none", "-z", f"{base}^{{tree}}", tree).stdout.split("\0")
+    changed = raw[1::2]
     if not changed:
         return "the branch changes nothing"
     guarded = [f for f in changed if any(fnmatch.fnmatch(f.lower(), p.lower()) for p in PROTECTED)]
     if guarded and not story.get("protected_ok"):  # a person sets that, for one story; the files still have to be listed
         return f"these files control validation and can't be changed by a story: {guarded}"
     extra = [f for f in changed if f not in story["files"]]
-    return f"files outside the story were changed: {extra}" if extra else None
+    if extra:
+        return f"files outside the story were changed: {extra}"
+    # A submodule in place of a file would make every later checkout of the base fail, and with it every later check.
+    odd = [f for info, f in zip(raw[::2], changed) if info.split()[1] not in ("100644", "100755", "000000")]
+    return f"these must be ordinary files, not links or submodules: {odd}" if odd else None
 
 
 def scope(a, story):
@@ -80,7 +85,7 @@ def on_merge(a, cmd, stdin, failed):
                 raise RuntimeError(f"the sandbox did not start: {p.stdout[-300:]}")
             return f"{failed}:\n{p.stdout[-1800:]}" if p.returncode else None
         finally:
-            git(a.repo, "worktree", "remove", "--force", tree)
+            sh("git", "-C", a.repo, "worktree", "remove", "--force", tree)  # may fail if the code damaged it; the verdict stands
 
 
 def judge(a, story):

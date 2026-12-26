@@ -1,13 +1,13 @@
-# Required by an organization ruleset. It runs inside the pull request's repository, but this file is read from here,
-# so a branch over there can't change it. The validator and acceptance scripts come from that repository's main branch.
+# The required check. This file, the validator and the stories live in a repository of their own. An organization ruleset
+# ("Require workflows to pass before merging") runs this file inside the product repository on every pull request, so
+# nothing a product branch contains can change what decides. See loop/README.md.
+# Never put an `if:` on the `code` job: GitHub may count a skipped job as a pass. No `concurrency` either: a branch's own
+# workflow could join the group and cancel this run.
 name: validate
 on:
   pull_request:
 permissions:
   contents: read
-concurrency:
-  group: validate-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 env:
   HEAD: ${{ github.event.pull_request.head.sha }}
   BRANCH: ${{ github.head_ref }}
@@ -17,11 +17,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        # The base branch as it is now, so the validator and acceptance scripts are main's own. Not pull_request.base.sha:
-        # GitHub freezes that when the pull request opens. Depth 0 brings the pull request's branch too.
-        with: { ref: "${{ github.base_ref }}", fetch-depth: 0, persist-credentials: false }
+        # The product's base branch as it is now. Not pull_request.base.sha: GitHub freezes that when the pull request
+        # opens. Depth 0 brings the pull request's branch too.
+        with: { path: product, ref: "${{ github.base_ref }}", fetch-depth: 0, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        # The validator and stories, from main, so a new story needs no change to the ruleset.
+        with: { path: check, repository: bryantharpeorg/gate-test-check, ref: main, persist-credentials: false }
       - run: docker pull -q python:3.12-slim # an outage here leaves no verdict, so it goes to a person, not the agent
-      - run: validation/run.sh code
+      - run: ../check/validation/run.sh code
+        working-directory: product
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
-        with: { name: verdict-code, path: verdict.json }
+        with: { name: verdict-code, path: product/verdict.json }

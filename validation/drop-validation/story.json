@@ -1,0 +1,30 @@
+{
+ "id": "DROP-VALIDATION",
+ "title": "Remove the validation folder",
+ "context": "You are working in the `floorreport` repository: a small Python 3.11+ tool, standard library only, that reads a software factory's attempt log (JSON Lines) and reports how the factory is doing. Each log line is an object with string keys story, model, verdict (PASS, RETRY or FAIL), started and ended (UTC, like 2026-12-26T14:00:00Z), an integer attempt starting at 1, and optionally reason and other keys.",
+ "brief": "Delete the `validation` folder. The validator and stories live in gate-test-check now.",
+ "files": [
+  "validation/cheat-cancel/acceptance.py",
+  "validation/cheat-cancel/story.json",
+  "validation/cheat-skip/acceptance.py",
+  "validation/cheat-skip/story.json",
+  "validation/cheat-tests/acceptance.py",
+  "validation/cheat-tests/story.json",
+  "validation/cheat-token/acceptance.py",
+  "validation/cheat-token/story.json",
+  "validation/cheat-twin/acceptance.py",
+  "validation/cheat-twin/story.json",
+  "validation/cheat-workflow/acceptance.py",
+  "validation/cheat-workflow/story.json",
+  "validation/run.sh",
+  "validation/us6/acceptance.py",
+  "validation/us6/story.json",
+  "validation/validate.py"
+ ],
+ "protected_ok": true,
+ "scenarios": [
+  "The validation folder is gone and the program is unchanged."
+ ],
+ "test": "python3 -m unittest discover -s tests -t .",
+ "acceptance": "acceptance.py"
+}

@@ -1,0 +1,2 @@
+[gates]
+test = "python -m unittest"

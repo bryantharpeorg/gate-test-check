@@ -1,0 +1,6 @@
+specvet
+
+The rules in src/specvet are derived from the spec validation of Ergane
+(https://github.com/bryantharpeorg/ergane), Copyright 2026 Ergane contributors,
+licensed under the Apache License, Version 2.0. They were moved, shortened and
+changed; DIFFERENCES.md lists what they decide differently.

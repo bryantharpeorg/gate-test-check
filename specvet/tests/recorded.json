@@ -1,0 +1,1862 @@
+[
+ {
+  "name": "nothing wrong",
+  "edits": [],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a cited line past the end of the file",
+  "edits": [
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/report.py:400`"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "refusal",
+    "place": "spec.md:42",
+    "key": "",
+    "text": "spec.md:42: `library/report.py:400` line 400 is past end of file (6 lines in `library/report.py`)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a cited line that is blank",
+  "edits": [
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/report.py:2`"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "refusal",
+    "place": "spec.md:42",
+    "key": "",
+    "text": "spec.md:42: `library/report.py:2` line 2 is blank in `library/report.py`"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a cited file that does not exist",
+  "edits": [
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/fines.py:4`"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "refusal",
+    "place": "spec.md:42",
+    "key": "",
+    "text": "spec.md:42: `library/fines.py:4` points at absent file `library/fines.py`"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a range written backwards",
+  "edits": [
+   [
+    "plan.md",
+    "report.py:4-6",
+    "report.py:6-4"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "refusal",
+    "place": "plan.md:7",
+    "key": "",
+    "text": "plan.md:7: `library/report.py:6-4` is a range whose end (4) precedes its start (6)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a line number without a file",
+  "edits": [
+   [
+    "plan.md",
+    "# Plan: late fees\n",
+    "# Plan: late fees\n\nSee `:12`.\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "refusal",
+    "place": "plan.md:3",
+    "key": "",
+    "text": "plan.md:3: `:12` is unanchorable: no path was cited before it in the same section"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a symbol that is elsewhere, and one that is nowhere",
+  "edits": [
+   [
+    "plan.md",
+    "`library/loans.py:8` \u2014 `Loan.is_late`",
+    "`library/loans.py:5` \u2014 `Loan.is_late` and `library/loans.py:8` \u2014 `Loan.price`"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "symbol_anchors",
+    "level": "refusal",
+    "place": "plan.md:3",
+    "key": "",
+    "text": "plan.md:3: library/loans.py:5 cites `Loan.is_late` which actually occupies lines 8-9"
+   },
+   {
+    "rule": "symbol_anchors",
+    "level": "refusal",
+    "place": "plan.md:3",
+    "key": "",
+    "text": "plan.md:3: `cited symbol Loan.price` in library/loans.py:8 is not defined in that file"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a cited file that the base does not have",
+  "edits": [
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/fees.py:1`"
+   ],
+   [
+    "/library/fees.py",
+    "",
+    "FEE = 20\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "landing_reachability",
+    "level": "refusal",
+    "place": "spec.md:42",
+    "key": "",
+    "text": "spec.md:42: `library/fees.py` is cited and is in this checkout, but it is not on the landing branch origin/main (dd6abe68), which is what a story is built from. This checkout is on main. Land the file first, run `git fetch origin` if it has landed since, or re-author this against the landing branch"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a landed spec's old citations are advice",
+  "edits": [
+   [
+    "spec.md",
+    "state: ready",
+    "state: landed"
+   ],
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/report.py:400`"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "advisory",
+    "place": "spec.md:42",
+    "key": "",
+    "text": "spec.md:42: `library/report.py:400` line 400 is past end of file (6 lines in `library/report.py`)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ],
+  "before": 1
+ },
+ {
+  "name": "front matter with an unknown key",
+  "edits": [
+   [
+    "spec.md",
+    "state: ready",
+    "state: ready\nowner: me"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "012-late-fees: [unknown_key] frontmatter carries unknown key(s) 'owner'; the grammar is 'state', 'depends_on_landed', 'fixes', 'slice_contention'"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "front matter with an unknown state",
+  "edits": [
+   [
+    "spec.md",
+    "state: ready",
+    "state: finished"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "012-late-fees: [unknown_state] 'state' must be one of 'deferred', 'draft', 'landed', 'ready', got 'finished' \u2014 only the system may say 'building'; the author's vocabulary is the four intent states"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "front matter that is no YAML",
+  "edits": [
+   [
+    "spec.md",
+    "state: ready",
+    "state: [ready"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "012-late-fees: [non_mapping] frontmatter is not valid YAML: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 8:\n    state: [ready\n           ^\nexpected ',' or ']', but got ':'\n  in \"<unicode string>\", line 2, column 18:\n    depends_on_landed: [011-book-loans]\n                     ^"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "front matter that never closes",
+  "edits": [
+   [
+    "spec.md",
+    "slice_contention: advise\n---\n",
+    "slice_contention: advise\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "refusal",
+    "place": "spec.md:1",
+    "key": "",
+    "text": "spec.md:1 opens a frontmatter fence that never closes, so the roadmap reads this spec as `draft` and ignores every key in it, `state`, `depends_on_landed` and `fixes` among them; add the closing `---`"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a dependency on no spec",
+  "edits": [
+   [
+    "spec.md",
+    "[011-book-loans]",
+    "[010-gone]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "012-late-fees: [dangling_dep] depends on '010-gone', which no spec directory in this corpus names \u2014 an edge to nothing can never be satisfied"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a spec that waits for itself",
+  "edits": [
+   [
+    "spec.md",
+    "[011-book-loans]",
+    "[012-late-fees]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "012-late-fees: [cycle] these specs wait on each other and none can ever dispatch: 012-late-fees -> 012-late-fees"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a status line that disagrees",
+  "edits": [
+   [
+    "spec.md",
+    "# Late fees\n",
+    "# Late fees\n\n**Status**: Landed\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "the body says `**Status**: Landed` but the frontmatter says `state: ready`; the roadmap reads only the frontmatter, so delete the body line or make it agree"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "two Work Graphs",
+  "edits": [
+   [
+    "spec.md",
+    "## Work Graph\n",
+    "## Work Graph\n\n```yaml\nUS1:\n  depends_on: []\n  implements: [FR-001]\nUS2:\n  depends_on: []\n  depends_on_merged: [US1]\n  implements: [FR-002]\nUS3:\n  depends_on: []\n  depends_on_merged: [US1]\n  implements: [FR-003]\n```\n\n## Work Graph\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "[section_missing] the spec must declare exactly one `## Work Graph` section; found 2"
+   }
+  ]
+ },
+ {
+  "name": "a Work Graph that is a list",
+  "edits": [
+   [
+    "spec.md",
+    "US1:\n  depends_on: []\n  implements: [FR-001]\nUS2:\n  depends_on: []\n  depends_on_merged: [US1]\n  implements: [FR-002]\nUS3:\n  depends_on: []\n  depends_on_merged: [US1]\n  implements: [FR-003]\n",
+    "- US1\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "[mapping] the block must be a mapping of story id \u2192 declaration mapping, got list"
+   }
+  ]
+ },
+ {
+  "name": "three faults in one Work Graph",
+  "edits": [
+   [
+    "spec.md",
+    "US1:\n  depends_on: []\n",
+    "US1:\n  colour: red\n  depends_on: []\n"
+   ],
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on_merged: [US1]\n"
+   ],
+   [
+    "spec.md",
+    "  depends_on_merged: [US1]\n  implements: [FR-003]",
+    "  depends_on_merged: US1\n  implements: [FR-003]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "US1: [unknown_key] declaration carries unknown key(s) 'colour'; the grammar is 'depends_on', 'implements', 'timeout', 'depends_on_merged', 'persona', 'concurrent_with', 'consumes', 'kind'"
+   },
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US2",
+    "text": "US2: [depends_on] declaration omits required key 'depends_on'; it is a list (which may be empty), never an implied one \u2014 an unhooked edge is invisible in the compiled graph"
+   },
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "US3: [depends_on_merged] 'depends_on_merged' must be a list of ids, got 'US1'"
+   }
+  ]
+ },
+ {
+  "name": "a requirement and a story that do not exist",
+  "edits": [
+   [
+    "spec.md",
+    "implements: [FR-002]",
+    "implements: [FR-022]"
+   ],
+   [
+    "spec.md",
+    "depends_on_merged: [US1]\n  implements: [FR-003]",
+    "depends_on_merged: [US9]\n  implements: [FR-003]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US2",
+    "text": "US2: [implements] implements 'FR-022', which this spec does not declare"
+   },
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "US3: [depends_on_merged] depends on the merge of 'US9', which no declaration names"
+   }
+  ]
+ },
+ {
+  "name": "a story that the Work Graph leaves out",
+  "edits": [
+   [
+    "spec.md",
+    "US3:\n  depends_on: []\n  depends_on_merged: [US1]\n  implements: [FR-003]\n",
+    ""
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "US3: [coverage] the spec declares this story and the `## Work Graph` section does not \u2014 every story is a node, and an undeclared one would be a silent orphan"
+   }
+  ]
+ },
+ {
+  "name": "stories that wait for each other",
+  "edits": [
+   [
+    "spec.md",
+    "US1:\n  depends_on: []\n",
+    "US1:\n  depends_on: [US3]\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "US1: [acyclic] these stories wait on each other and none can ever start: US1 \u2192 US3 \u2192 US1"
+   }
+  ]
+ },
+ {
+  "name": "a story that waits for the wrong thing",
+  "edits": [
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: [US1]\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "US2 waits on US1 with a pass-edge (`depends_on`): US2's worktree is cut from the landing branch once US1 is verified, so it will not contain US1's code unless US1 has already merged. If US2 imports or extends anything US1 writes, use `depends_on_merged`. Edit only a story that has not landed: changing a landed story's Work Graph entry reopens it under `--delta`"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.shared_writes[0]: disposition merge_order has no corresponding merge edge"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "an edge that names what it carries",
+  "edits": [
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n  consumes: {US1: [library/fees.py::fee]}\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "US1: [consumes] US1 declares no consumes, and this spec names what its edges carry on other stories; declare `consumes: {}` if it consumes nothing"
+   },
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "US3: [consumes] US3 declares no consumes, and this spec names what its edges carry on other stories; declare `consumes: {}` if it consumes nothing"
+   },
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "US3: [edge_unnamed] US3 waits on the merge of 'US1' and names nothing it consumes from it; name the artifact in `consumes`, or remove the edge so the two run in parallel"
+   }
+  ]
+ },
+ {
+  "name": "a file consumed that nobody writes",
+  "edits": [
+   [
+    "spec.md",
+    "US1:\n",
+    "US1:\n  consumes: {}\n"
+   ],
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n  consumes: {US1: [library/gone.py]}\n"
+   ],
+   [
+    "spec.md",
+    "  depends_on_merged: [US1]\n  implements: [FR-003]",
+    "  depends_on_merged: [US1]\n  consumes: {US1: [library/fees.py]}\n  implements: [FR-003]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US2",
+    "text": "US2: [consumes_unwritten] US2 consumes path 'library/gone.py', symbol '(none)', from US1; that parent's task slice does not name the path"
+   }
+  ]
+ },
+ {
+  "name": "a scenario that no task names",
+  "edits": [
+   [
+    "tasks.md",
+    "(US3-S1, FR-003)",
+    "(FR-003)"
+   ],
+   [
+    "tasks.md",
+    "(US3-S1)",
+    ""
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "scenario_coverage",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "acceptance scenarios with no task reference: US3-S1"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a scenario indented into the one above",
+  "edits": [
+   [
+    "spec.md",
+    "2. **Given** a book that is not late",
+    "   2. **Given** a book that is not late"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "scenario_coverage",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "US1: spec.md:18 opens a scenario indented into the one above it, so the two reach the judge as one. Start it at the left margin"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a scenario after the end of the list",
+  "edits": [
+   [
+    "spec.md",
+    "2. **Given** a book that is not late",
+    "\nAnd also:\n\n2. **Given** a book that is not late"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "scenario_coverage",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "US1: spec.md:21 is written after the scenario list has ended, so the judge is never shown it: the story writes 2 scenarios and only 1 would reach the judge. A scenario opens with its number and a full stop at the left margin, and everything else in it is indented under that; anything else at the margin ends the list"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a story without a phase in tasks.md",
+  "edits": [
+   [
+    "tasks.md",
+    "## Phase 4: User Story 3",
+    "## Phase 4: The report"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "prompt_assembly",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "tasks.md: node 'us3': tasks.md declares no phase naming user story US3, so this node has no task slice to work (FR-006)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a task in another story's phase",
+  "edits": [
+   [
+    "tasks.md",
+    "T005 [US2]",
+    "T005 [US3]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "task T005 names story US3, but it sits inside the task slice cut for US2 \u2014 the node building US3 is never shown it, and the node building US2 is shown it instead"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a requirement built by another story",
+  "edits": [
+   [
+    "tasks.md",
+    "(US2-S1, FR-002)",
+    "(US2-S1)"
+   ],
+   [
+    "tasks.md",
+    "(US3-S1, FR-003)",
+    "(US3-S1, FR-002, FR-003)"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "FR-002 is assigned to US2, but the only tasks citing it are in US3's slice (T006). The judge scores a story only on its own diff, so US2 cannot show FR-002 met there. Put FR-002 in the `implements` of the story whose diff will contain its code, or cite it in the task of US2 that builds it. Edit only a story that has not landed: changing a landed story's Work Graph entry reopens it under `--delta`"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "tasks.md missing",
+  "edits": [
+   [
+    "tasks.md",
+    null,
+    null
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "scenario_coverage",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "REPO/specs/012-late-fees/tasks.md is missing; cannot check scenario coverage"
+   },
+   {
+    "rule": "prompt_assembly",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "tasks.md: cannot read REPO/specs/012-late-fees/tasks.md: [Errno 2] No such file or directory: 'REPO/specs/012-late-fees/tasks.md' \u2014 no node of this epic can be handed a prompt until it is there"
+   }
+  ]
+ },
+ {
+  "name": "plan.md missing",
+  "edits": [
+   [
+    "plan.md",
+    null,
+    null
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "prompt_assembly",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "plan.md: cannot read REPO/specs/012-late-fees/plan.md: [Errno 2] No such file or directory: 'REPO/specs/012-late-fees/plan.md' \u2014 no node of this epic can be handed a prompt until it is there"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "two stories, one file, nothing said",
+  "edits": [
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: []\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_contention",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "US1 and US2 both name `library/fees.py` in their task slices and are not ordered: slice contention is advice here (declared in spec.md's frontmatter). They run in parallel. If they collide, the second to land is rebased, or rerun on the new head. Declare `depends_on_merged` to order them, or `concurrent_with` to silence this."
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.shared_writes[0]: disposition merge_order has no corresponding merge edge"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "two stories, one file, ordered by the front matter",
+  "edits": [
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: []\n"
+   ],
+   [
+    "spec.md",
+    "slice_contention: advise",
+    "slice_contention: order"
+   ]
+  ],
+  "difference": 8,
+  "ergane": [
+   {
+    "rule": "slice_contention",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "inferred, not declared: US2's task slice and US1's both name `library/fees.py`, and the spec declares no ordering between them. Raced, whichever lands second is rejected for the other's change, so US2 \u2014 the later-declared of the two \u2014 waits for US1 to merge. Declare `concurrent_with: [US1]` on US2 to run them together anyway (069-US2 FR-007) (declared in spec.md's frontmatter)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "two stories, one file, on purpose",
+  "edits": [
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: []\n  concurrent_with: [US1]\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.shared_writes[0]: disposition merge_order has no corresponding merge edge"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a story whose tasks name no file",
+  "edits": [
+   [
+    "spec.md",
+    "  depends_on_merged: [US1]\n  implements: [FR-003]",
+    "  implements: [FR-003]"
+   ],
+   [
+    "tasks.md",
+    " in `library/report.py`",
+    ""
+   ],
+   [
+    "tasks.md",
+    "in `tests/test_report.py`",
+    "in a test"
+   ],
+   [
+    "plan.md",
+    "writes: [library/report.py, tests/test_report.py]",
+    "writes: [library/fees.py]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_contention",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "US3's tasks name no production file, but its Refinement Record writes `library/fees.py`, and so does US1, which may run at the same time. Order them with `depends_on_merged`, or declare the pair in `shared_writes`. Edit only a story that has not landed: changing a landed story's Work Graph entry reopens it under `--delta`"
+   },
+   {
+    "rule": "slice_contention",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "US3's tasks name no production file, but its Refinement Record writes `library/fees.py`, and so does US2, which may run at the same time. Order them with `depends_on_merged`, or declare the pair in `shared_writes`. Edit only a story that has not landed: changing a landed story's Work Graph entry reopens it under `--delta`"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a record with wrong values",
+  "edits": [
+   [
+    "plan.md",
+    "version: 1\n",
+    "version: 2\n"
+   ],
+   [
+    "plan.md",
+    "\"38b11104850dda4be7f5934598bc967f28c40864\"",
+    "\"0123456789\""
+   ],
+   [
+    "plan.md",
+    "status: existing",
+    "status: old"
+   ],
+   [
+    "plan.md",
+    "writes: [library/report.py, tests/test_report.py]",
+    "writes: [/etc/passwd, ../report.py]"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: record.version: unsupported version; version must be integer 1"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.tests[0].status: must be 'existing' or 'new'"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US3.writes[0]: path must be a nonempty target-relative string"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US3.writes[1]: path must be target-relative and concrete"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: record.reviewed_revision: reviewed_revision '0123456789' does not resolve locally in the target repository"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a record that lacks a story",
+  "edits": [
+   [
+    "plan.md",
+    "  US3:\n",
+    "  US4:\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "prompt_assembly",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "plan.md: node 'us3': the Refinement Record cannot be narrowed to US3: it has no entry for US3"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: record.stories: keys must be exactly the declared stories; missing US3; extra US4"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a record whose test is gone",
+  "edits": [
+   [
+    "plan.md",
+    "path: tests/test_loans.py",
+    "path: tests/test_lending.py"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.tests[0].path: existing reference must resolve to a regular file"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a record that promises an order the graph lacks",
+  "edits": [
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: []\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_contention",
+    "level": "advisory",
+    "place": "",
+    "key": "",
+    "text": "US1 and US2 both name `library/fees.py` in their task slices and are not ordered: slice contention is advice here (declared in spec.md's frontmatter). They run in parallel. If they collide, the second to land is rebased, or rerun on the new head. Declare `depends_on_merged` to order them, or `concurrent_with` to silence this."
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.shared_writes[0]: disposition merge_order has no corresponding merge edge"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a record that is no YAML",
+  "edits": [
+   [
+    "plan.md",
+    "version: 1\n",
+    "version: [\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "prompt_assembly",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "plan.md: node 'us1': the Refinement Record cannot be narrowed to US1: invalid YAML: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 10:\n    version: [\n             ^\nexpected ',' or ']', but got '<scalar>'\n  in \"<unicode string>\", line 3, column 1:\n    stories:\n    ^"
+   },
+   {
+    "rule": "prompt_assembly",
+    "level": "refusal",
+    "place": "",
+    "key": "US2",
+    "text": "plan.md: node 'us2': the Refinement Record cannot be narrowed to US2: invalid YAML: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 10:\n    version: [\n             ^\nexpected ',' or ']', but got '<scalar>'\n  in \"<unicode string>\", line 3, column 1:\n    stories:\n    ^"
+   },
+   {
+    "rule": "prompt_assembly",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "plan.md: node 'us3': the Refinement Record cannot be narrowed to US3: invalid YAML: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 10:\n    version: [\n             ^\nexpected ',' or ']', but got '<scalar>'\n  in \"<unicode string>\", line 3, column 1:\n    stories:\n    ^"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: record syntax: invalid YAML: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 10:\n    version: [\n             ^\nexpected ',' or ']', but got '<scalar>'\n  in \"<unicode string>\", line 3, column 1:\n    stories:\n    ^"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a clause only a running system can show",
+  "edits": [
+   [
+    "spec.md",
+    "**Then** the fee is zero, asserted by a committed test.",
+    "**Then** the member sees a green tick on the screen."
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "evidence",
+    "level": "refusal",
+    "place": "",
+    "key": "US2-S1",
+    "text": "US2-S1: \"the member sees a green tick on the screen.\" asserts an outcome only a running system shows (\"on screen\"); the judge is shown the diff and the results of the gates this repository declares (test), and the clause names neither \u2014 no declared gate, and nothing the diff itself carries. To make it provable: name a declared gate (test) whose result will reach the judge with the diff, or restate the clause as something the diff carries \u2014 e.g. \"\u2026 \u2014 proven by a committed test\""
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "the same clause with evidence beside it",
+  "edits": [
+   [
+    "spec.md",
+    "**Then** the fee is zero, asserted by a committed test.",
+    "**Then** the user sees a green tick on the screen, as the fixture says."
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   },
+   {
+    "rule": "evidence",
+    "level": "advisory",
+    "place": "",
+    "key": "US2-S1",
+    "text": "US2-S1: US2-S1: \"the user sees a green tick on the screen, as the fixture says.\" asserts an outcome only a running system shows (\"on screen\", \"the user sees\"), and no gate this repository declares (test) measures it. It is not refused \u2014 its scenario names evidence the diff will carry \u2014 but the judge will score it on that evidence and on nothing else, so the committed test has to assert what the clause claims."
+   }
+  ]
+ },
+ {
+  "name": "a command that no gate runs",
+  "edits": [
+   [
+    "spec.md",
+    "**Then** the fee is zero, asserted by a committed test.",
+    "**Then** `ruff check .` passes."
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   },
+   {
+    "rule": "evidence",
+    "level": "advisory",
+    "place": "",
+    "key": "US2-S1",
+    "text": "US2-S1: US2-S1: \"`ruff check .` passes.\" rests on `ruff check .`, and no gate REPO/ergane.yaml declares (test) names that command. The judge is shown the diff and those gates' results, so unless one of them runs it indirectly, nothing will show it this one's outcome. Add the command to a gate in the manifest, or restate the clause as something the diff carries \u2014 e.g. \"\u2026 \u2014 proven by a committed test\""
+   }
+  ]
+ },
+ {
+  "name": "an approximate figure",
+  "edits": [
+   [
+    "spec.md",
+    "**Then** the fee is zero, asserted by a committed test.",
+    "**Then** the fee is gone in about 3 s, asserted by a committed test."
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   },
+   {
+    "rule": "evidence",
+    "level": "advisory",
+    "place": "",
+    "key": "US2-S1",
+    "text": "US2-S1: US2-S1: \"the fee is gone in about 3 s, asserted by a committed test.\" gives an approximate figure (\"about 3\"). It is not refused, but a judge can read an aim as a limit and fail work that met the intent. If the figure decides the scenario, write a bound (\"at most 3 minutes\", \"no test at 15 s or more\"); if it is an aim, move it to the Success Criteria prose."
+   }
+  ]
+ },
+ {
+  "name": "a blank still to fill in",
+  "edits": [
+   [
+    "plan.md",
+    "# Plan: late fees\n",
+    "# Plan: late fees\n\nERGANE-TODO: who prints it?\n"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   },
+   {
+    "rule": "sentinels",
+    "level": "note",
+    "place": "plan.md:3",
+    "key": "",
+    "text": "plan.md:3: ERGANE-TODO: who prints it? \u2014 not ready to derive"
+   }
+  ]
+ },
+ {
+  "name": "no Work Graph",
+  "edits": [
+   [
+    "spec.md",
+    "## Work Graph\n\n```yaml\nUS1:\n  depends_on: []\n  implements: [FR-001]\nUS2:\n  depends_on: []\n  depends_on_merged: [US1]\n  implements: [FR-002]\nUS3:\n  depends_on: []\n  depends_on_merged: [US1]\n  implements: [FR-003]\n```\n",
+    ""
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "[section_missing] the spec must declare exactly one `## Work Graph` section; found no"
+   }
+  ]
+ },
+ {
+  "name": "the heading of the Work Graph misspelt",
+  "edits": [
+   [
+    "spec.md",
+    "## Work Graph",
+    "## Work graph"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "[section_missing] the spec must declare exactly one `## Work Graph` section; found no"
+   }
+  ]
+ },
+ {
+  "name": "no front matter, a broken citation",
+  "edits": [
+   [
+    "spec.md",
+    "---\nstate: ready\ndepends_on_landed: [011-book-loans]\nslice_contention: advise\n---\n",
+    ""
+   ],
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/report.py:400`"
+   ]
+  ],
+  "difference": 1,
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "advisory",
+    "place": "spec.md:37",
+    "key": "",
+    "text": "spec.md:37: `library/report.py:400` line 400 is past end of file (6 lines in `library/report.py`)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "landed only on the branch",
+  "edits": [
+   [
+    "spec.md",
+    "state: ready",
+    "state: landed"
+   ],
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/report.py:400`"
+   ]
+  ],
+  "difference": 1,
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "advisory",
+    "place": "spec.md:42",
+    "key": "",
+    "text": "spec.md:42: `library/report.py:400` line 400 is past end of file (6 lines in `library/report.py`)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "every cited file is invented",
+  "edits": [
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`library/fines.py:4`"
+   ],
+   [
+    "plan.md",
+    "`library/loans.py:8` \u2014 `Loan.is_late`",
+    "`library/fine.py:8` \u2014 `Loan.is_late`"
+   ],
+   [
+    "plan.md",
+    "`library/report.py:4-6`",
+    "`library/fines.py:4-6`"
+   ]
+  ],
+  "difference": 2,
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a line at the margin under a scenario",
+  "edits": [
+   [
+    "spec.md",
+    "2. **Given** a book that is not late",
+    "And also:\n2. **Given** a book that is not late"
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "scenario_coverage",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "US1: spec.md:19 is written after the scenario list has ended, so the judge is never shown it: the story writes 2 scenarios and only 1 would reach the judge. A scenario opens with its number and a full stop at the left margin, and everything else in it is indented under that; anything else at the margin ends the list"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ],
+  "difference": 3
+ },
+ {
+  "name": "a story heading without a priority",
+  "edits": [
+   [
+    "spec.md",
+    "Report open fees (Priority: P3)",
+    "Report open fees"
+   ]
+  ],
+  "difference": 3,
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US3",
+    "text": "US3: [story_id] declares a graph node for a story this spec does not declare"
+   }
+  ]
+ },
+ {
+  "name": "two requirements without MUST",
+  "edits": [
+   [
+    "spec.md",
+    "The fee MUST be",
+    "The fee is"
+   ],
+   [
+    "spec.md",
+    "The report MUST list",
+    "The report lists"
+   ]
+  ],
+  "difference": 3,
+  "ergane": [
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "FR-001",
+    "text": "FR-001: [spec] the spec itself does not parse (FR-001 (line 40): functional requirement states no obligation (MUST or SHALL), so it cannot be passed or failed), so there is no story list to compile a graph against"
+   }
+  ]
+ },
+ {
+  "name": "a requirement and a story in another form",
+  "edits": [
+   [
+    "spec.md",
+    "## Success Criteria",
+    "* **FR-004:** The desk SHALL see it.\n\n### Story 4: more\n\n## Success Criteria"
+   ]
+  ],
+  "difference": 3,
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "the heading of the record misspelt",
+  "edits": [
+   [
+    "plan.md",
+    "## Refinement Record",
+    "## Refinement record"
+   ]
+  ],
+  "difference": 3,
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a broken dependency beside another spec's fault",
+  "edits": [
+   [
+    "spec.md",
+    "[011-book-loans]",
+    "[010-gone]"
+   ],
+   [
+    "/specs/011-book-loans/spec.md",
+    "state: landed",
+    "state: landed\nowner: me"
+   ]
+  ],
+  "difference": 4,
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "spec.md is not UTF-8",
+  "edits": [
+   [
+    "spec.md",
+    "# Late fees",
+    "# Late f\udcffes"
+   ]
+  ],
+  "difference": 5,
+  "ergane": [
+   {
+    "rule": "crash",
+    "level": "",
+    "place": "",
+    "key": "",
+    "text": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 90: invalid start byte"
+   }
+  ]
+ },
+ {
+  "name": "an open question in the record",
+  "edits": [
+   [
+    "plan.md",
+    "    open_questions: []\n  US2:",
+    "    open_questions: ['Does a lost book cost a fee?']\n  US2:"
+   ]
+  ],
+  "difference": 6,
+  "ergane": [
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.open_questions: unresolved questions remain (redacted: Does a lost book cost a fee?)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "two stories, one file, no settings",
+  "edits": [
+   [
+    "spec.md",
+    "US2:\n  depends_on: []\n  depends_on_merged: [US1]\n",
+    "US2:\n  depends_on: []\n"
+   ],
+   [
+    "spec.md",
+    "slice_contention: advise\n",
+    ""
+   ],
+   [
+    "plan.md",
+    "        disposition: merge_order",
+    "        disposition: concurrent"
+   ]
+  ],
+  "settings": false,
+  "difference": 7,
+  "ergane": [
+   {
+    "rule": "slice_contention",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "US1 and US2 both name `library/fees.py`; whether to order them is `slice_contention` in the spec's frontmatter or the target's manifest, and the manifest at REPO/ergane.yaml could not be read (REPO/ergane.yaml: [missing_manifest] cannot be read (No such file or directory); every target repo must commit a ergane.yaml declaring its gates)"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.shared_writes[0]: disposition concurrent requires matching concurrent_with declarations and a record reason"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "words that only Ergane reads",
+  "edits": [
+   [
+    "spec.md",
+    "US1:\n",
+    "US1:\n  persona: ''\n"
+   ],
+   [
+    "spec.md",
+    "state: ready",
+    "state: ready\nfixes: 3"
+   ],
+   [
+    "plan.md",
+    "      handoff: declared_gates\n      independent: declared_pipeline\n",
+    "      handoff: none\n      independent: none\n"
+   ]
+  ],
+  "difference": 8,
+  "ergane": [
+   {
+    "rule": "frontmatter",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "012-late-fees: [unknown_key] 'fixes' must be a list of finding keys, got 3"
+   },
+   {
+    "rule": "workgraph",
+    "level": "refusal",
+    "place": "",
+    "key": "US1",
+    "text": "US1: [persona] 'persona' must be a non-empty string, got ''"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.checks.handoff: must be literal 'declared_gates'; a development subset is not the handoff boundary"
+   },
+   {
+    "rule": "refinement_record",
+    "level": "refusal",
+    "place": "",
+    "key": "",
+    "text": "refinement_record: US1.checks.independent: must be literal 'declared_pipeline'"
+   }
+  ]
+ },
+ {
+  "name": "a requirement that no story implements",
+  "edits": [
+   [
+    "spec.md",
+    "implements: [FR-003]",
+    "implements: []"
+   ]
+  ],
+  "difference": 10,
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a citation outside the repository",
+  "edits": [
+   [
+    "spec.md",
+    "`library/report.py:4`",
+    "`../../../../../../../../../etc/hostname:999`"
+   ]
+  ],
+  "difference": 11,
+  "ergane": [
+   {
+    "rule": "anchor_resolution",
+    "level": "refusal",
+    "place": "spec.md:42",
+    "key": "",
+    "text": "spec.md:42: `../../../../../../../../../etc/hostname:999` line 999 is past end of file (1 lines in `../../../../../../../../../etc/hostname`)"
+   },
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "a record reviewed against a name",
+  "edits": [
+   [
+    "plan.md",
+    "\"38b11104850dda4be7f5934598bc967f28c40864\"",
+    "\"HEAD\""
+   ]
+  ],
+  "difference": 12,
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ]
+ },
+ {
+  "name": "the record removed",
+  "edits": [
+   [
+    "plan.md",
+    "## Refinement Record\n\n```yaml\nversion: 1\nreviewed_revision: \"38b11104850dda4be7f5934598bc967f28c40864\"\nstories:\n  US1:\n    tests:\n      - path: tests/test_loans.py\n        assertion: a book is late after its day\n        status: existing\n        disposition: preserve\n        decision: the fee builds on it\n    preserved_behavior:\n      - A book on its due day is not late.\n    checks:\n      development: [python -m unittest tests.test_loans]\n      handoff: declared_gates\n      independent: declared_pipeline\n      release: [the desk tries it]\n    writes: [library/fees.py, tests/test_fees.py]\n    shared_writes:\n      - path: library/fees.py\n        other_spec: 012-late-fees\n        other_story: US2\n        disposition: merge_order\n        reason: the payment extends the fee\n    open_questions: []\n  US2:\n    tests: []\n    no_test_change_reason: nothing pays today\n    preserved_behavior:\n      - The fee of a book that nobody paid stays as it is.\n    checks:\n      development: [python -m unittest tests.test_payments]\n      handoff: declared_gates\n      independent: declared_pipeline\n      release: [the desk tries it]\n    writes: [library/fees.py, tests/test_payments.py]\n    shared_writes: []\n    open_questions: []\n  US3:\n    tests: []\n    no_test_change_reason: the report has no test today\n    preserved_behavior:\n      - Late books are still printed one per line.\n    checks:\n      development: [python -m unittest tests.test_report]\n      handoff: declared_gates\n      independent: declared_pipeline\n      release: [the desk tries it]\n    writes: [library/report.py, tests/test_report.py]\n    shared_writes: []\n    open_questions: []\n```\n",
+    ""
+   ]
+  ],
+  "ergane": [
+   {
+    "rule": "slice_coverage",
+    "level": "note",
+    "place": "",
+    "key": "",
+    "text": "task ids inside no story's slice and naming no story, so they reach no node: T001 \u2014 expected in a setup or verification phase the operator works by hand, a defect anywhere else"
+   }
+  ],
+  "difference": "new"
+ }
+]

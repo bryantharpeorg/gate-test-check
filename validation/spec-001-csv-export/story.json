@@ -1,0 +1,15 @@
+{
+ "id": "SPEC-001",
+ "kind": "spec",
+ "title": "CSV export",
+ "context": "You are writing a specification, not code. `specvet guide` says what one looks like.",
+ "brief": "I want to open the numbers of each model in a spreadsheet. `--csv` prints one line per model.",
+ "files": ["specs/001-csv-export/spec.md", "specs/001-csv-export/plan.md", "specs/001-csv-export/tasks.md"],
+ "scenarios": [
+  "The spec says exactly what `--csv` prints for a log with two models.",
+  "The spec says what happens to a model name with a comma in it."
+ ],
+ "decisions": {},
+ "how": "Your own `specvet check` can't see what the owner decided. Once you have written an answer in, it says that the question was removed without one; once you have dropped what the owner lets go, it says that it is gone. Both are fine. Never answer a question to the owner. Write no code. Fix exactly this in the text, without deleting or softening anything else that the spec asks for",
+ "test": "specvet check"
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """validate.py: decide whether a commit may merge. Same steps, same order, every time.
 
-  validate.py --repo DIR --base REF --head SHA --story story.json --out verdict.json [--only code|judge]
+  validate.py --repo DIR --base REF --head SHA --story story.json --out verdict.json [--only scope|code|judge]
 
 code   scope, protected paths, the story's acceptance script, always.py, then the repository's tests, all on the merge
        that would result. No opinion is involved: only code that itself behaves differently from run to run can change the answer.
@@ -10,6 +10,7 @@ judge  a separate model answers each acceptance scenario from the diff alone; th
 
 Exit 0 accepted, 1 rejected (send it back to the agent), 2 the validator itself failed (never the agent's fault).
 Run it from a trusted checkout, never from the branch under test. Standard library only.
+A spec needs only `scope` from here; spec.sh has specvet check the rest.
 """
 import argparse, fnmatch, json, os, pathlib, shlex, subprocess, sys, tempfile
 
@@ -132,11 +133,11 @@ def main():
     ap = argparse.ArgumentParser()
     for f in ("repo", "base", "head", "story", "out"):
         ap.add_argument(f"--{f}", required=True)
-    ap.add_argument("--only", choices=["code", "judge"])
+    ap.add_argument("--only", choices=["scope", "code", "judge"])
     a = ap.parse_args()
     story = json.loads(pathlib.Path(a.story).read_text())
     a.head = git(a.repo, "rev-parse", "--verify", a.head + "^{commit}").stdout.strip()
-    steps = {"code": [scope, tests], "judge": [judge], None: [scope, tests, judge]}[a.only]
+    steps = {"scope": [scope], "code": [scope, tests], "judge": [judge], None: [scope, tests, judge]}[a.only]
     verdict = {"story": story["id"], "sha": a.head, "result": "accepted", "stage": None, "reason": None}
     try:
         for step in steps:

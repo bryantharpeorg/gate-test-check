@@ -1,0 +1,15 @@
+{
+ "id": "SPEC-003",
+ "kind": "spec",
+ "title": "Only recent attempts",
+ "context": "You are writing a specification, not code. `specvet guide` says what one looks like.",
+ "brief": "The log grows for months. With `--since DATE` I want a report on recent attempts only.",
+ "files": ["specs/003-since/spec.md", "specs/003-since/plan.md", "specs/003-since/tasks.md"],
+ "scenarios": [
+  "The spec says when the given day begins.",
+  "The spec says what happens if DATE is no date, and if no attempt is recent."
+ ],
+ "decisions": {},
+ "how": "Your own `specvet check` can't see what the owner decided. Once you have written an answer in, it says that the question was removed without one; once you have dropped what the owner lets go, it says that it is gone. Both are fine. Never answer a question to the owner. Write no code. Fix exactly this in the text, without deleting or softening anything else that the spec asks for",
+ "test": "specvet check"
+}

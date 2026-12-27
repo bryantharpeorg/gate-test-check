@@ -1,0 +1,3 @@
+# Which rules a spec is held to. The check reads this file, not one that a branch brings. The keys are in specvet's README.
+[gates] # what the check of code runs, so what a spec may count on as proof
+test = "python3 -m unittest discover -s tests -t ."

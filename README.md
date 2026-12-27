@@ -31,3 +31,17 @@ code, and its folder here is deleted. `always.py` is the one file that stays:
 - It exists because a story may change test files, and so could switch the product's tests off. No branch can change this file.
 - It must pass on the product's `main` at all times. If it doesn't, every pull request stops and asks for a person. So change a promise in
   three steps: let it accept the old or the new behaviour, merge the story, then drop the old. The story's own script asks for the new.
+
+## A story can be a spec
+
+A story with `"kind": "spec"` holds a specification instead of code: `spec.md`, `plan.md` and `tasks.md` in a folder below `specs/` of the
+product. `validation/spec.sh` then checks which files changed and starts `specvet check`: scripted rules, no model.
+
+- `specvet/` holds the source, without its folders `loop` and `eval`. What runs is the commit named in `validation/specvet.txt`, so a change there counts only once that line names
+  the new commit. `validation/specvet.toml` holds the settings.
+- `rejected` is work for an agent. `needs_person` is a question to the owner. Answer it in the story's `story.json`, by its id, for example
+  `"decisions": {"Q-1f3a9c": "30 days"}`, push that here, then close and reopen the pull request. The check then tells an agent to write it in.
+- A requirement may not disappear or lose a MUST. If an answer of the owner leads to that, the check shows the owner what is lost and asks once
+  more; only `yes` allows it.
+- **Softer words pass, and so does an answer that nobody wrote in**, because no script can judge words. Before merging, read `changed` and
+  `questions` in the run's `verdict-code` file: requirements with new words, and what was decided.

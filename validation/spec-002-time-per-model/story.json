@@ -1,0 +1,15 @@
+{
+ "id": "SPEC-002",
+ "kind": "spec",
+ "title": "Time per model",
+ "context": "You are writing a specification, not code. `specvet guide` says what one looks like.",
+ "brief": "The report shows how long everything took. I also want to see how long each model took. The times of the models have to add up to the total.",
+ "files": ["specs/002-time-per-model/spec.md", "specs/002-time-per-model/plan.md", "specs/002-time-per-model/tasks.md"],
+ "scenarios": [
+  "The spec says what the line of a model looks like with its time.",
+  "The spec demands that the times of all models add up to the total."
+ ],
+ "decisions": {},
+ "how": "Your own `specvet check` can't see what the owner decided. Once you have written an answer in, it says that the question was removed without one; once you have dropped what the owner lets go, it says that it is gone. Both are fine. Never answer a question to the owner. Write no code. Fix exactly this in the text, without deleting or softening anything else that the spec asks for",
+ "test": "specvet check"
+}

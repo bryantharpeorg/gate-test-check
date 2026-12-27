@@ -1,0 +1,4 @@
+# The spec judge, pinned by full commit hash. Its source is the folder specvet/ of this repository. If the next line holds no hash,
+# every check of a spec stops with an error and asks a person. Checks of code don't need it.
+specvet @ git+https://github.com/bryantharpeorg/gate-test-check@44ddc937d4b3112af20244c391516a7ecdf89363#subdirectory=specvet
+PyYAML==6.0.3
